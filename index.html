@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriShop | Farmers Market</title>
+    <style>
+        :root {
+            --primary: #16a34a; /* Farm Green */
+            --secondary: #f59e0b; /* Harvest Gold */
+            --dark: #1e293b;
+            --light: #f0fdf4;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f8fafc; color: var(--dark); padding-bottom: 80px; }
+
+        /* HEADER */
+        header {
+            background: var(--primary); color: white; padding: 1rem 2rem;
+            position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .nav-btns button {
+            background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.5rem 1rem;
+            border-radius: 0.5rem; cursor: pointer; margin-left: 0.5rem; font-weight: 600; transition: 0.3s;
+        }
+        .nav-btns button:hover, .nav-btns button.active { background: white; color: var(--primary); }
+
+        /* MAIN CONTAINER */
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center; padding: 4rem 1rem; background: linear-gradient(to bottom right, #16a34a, #15803d);
+            color: white; border-radius: 1rem; margin-bottom: 2rem;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .btn {
+            background: var(--secondary); color: var(--dark); padding: 0.8rem 1.5rem; border: none;
+            border-radius: 0.5rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        /* GRID LAYOUT */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+
+        /* PRODUCT CARD */
+        .card { background: white; border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .card-img { height: 150px; background: #dcfce7; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .card-body { padding: 1rem; }
+        .card-price { color: var(--primary); font-weight: bold; font-size: 1.2rem; margin: 0.5rem 0; }
+        .tag { background: #fef3c7; color: #b45309; padding: 0.2rem 0.5rem; border-radius: 0.3rem; font-size: 0.8rem; }
+
+        /* FORMS */
+        .form-card { background: white; padding: 2rem; border-radius: 1rem; max-width: 500px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        input, select { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; outline: none; }
+        
+        /* CART FLOATING BUTTON */
+        .cart-btn {
+            position: fixed; bottom: 20px; right: 20px; background: var(--dark); color: white;
+            padding: 1rem; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; font-size: 1.5rem;
+        }
+        .cart-count {
+            position: absolute; top: 0; right: 0; background: var(--secondary); color: var(--dark);
+            font-size: 0.8rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed; bottom: 80px; right: 20px; background: var(--dark); color: white;
+            padding: 1rem 2rem; border-radius: 0.5rem; display: none; z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="switchView('home')">🌱 AgriShop</div>
+        <div class="nav-btns">
+            <button onclick="switchView('home')" class="active" id="btn-home">Home</button>
+            <button onclick="switchView('market')" id="btn-market">Buy</button>
+            <button onclick="switchView('farmer')" id="btn-farmer">Sell (Farmer)</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- HOME SECTION -->
+        <div id="home-view" class="section active">
+            <div class="hero">
+                <h1>Fresh from Farm to Home</h1>
+                <p>Directly connecting Farmers with Customers. No Middlemen.</p>
+                <br>
+                <button class="btn" onclick="switchView('market')">Shop Now 🛒</button>
+                <button class="btn" style="background:white; color:var(--primary); margin-left:1rem;" onclick="switchView('farmer')">I am a Farmer 👨‍🌾</button>
+            </div>
+            
+            <h2>Featured Categories</h2>
+            <div class="grid" style="margin-top: 1rem;">
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem;">🥦</div>
+                    <h3>Vegetables</h3>
+                </div>
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem;">🍎</div>
+                    <h3>Fruits</h3>
+                </div>
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem;">🌾</div>
+                    <h3>Grains</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARKET SECTION (BUYER) -->
+        <div id="market-view" class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>🛒 Fresh Market</h2>
+                <select id="filterCategory" onchange="renderMarket()" style="width: auto; padding: 0.5rem;">
+                    <option value="All">All Items</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains</option>
+                </select>
+            </div>
+            <div id="marketGrid" class="grid">
+                <!-- Products injected here -->
+            </div>
+        </div>
+
+        <!-- FARMER SECTION (SELLER) -->
+        <div id="farmer-view" class="section">
+            <div class="form-card">
+                <h2 style="text-align: center; margin-bottom: 1rem;">👨‍🌾 List Your Produce</h2>
+                <form onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="pName" required placeholder="e.g. Fresh Tomatoes">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="pCat">
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Grains">Grains</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹ per kg)</label>
+                        <input type="number" id="pPrice" required placeholder="e.g. 40">
+                    </div>
+                    <div class="form-group">
+                        <label>Farmer Name / Location</label>
+                        <input type="text" id="pFarmer" required placeholder="e.g. Ramu, Salem">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; background: var(--primary); color: white;">List Item</button>
+                </form>
+            </div>
+
+            <h3 style="margin-top: 2rem;">My Listed Items</h3>
+            <div id="farmerList" class="grid" style="margin-top: 1rem;">
+                <!-- Farmer items injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CART BUTTON -->
+    <div class="cart-btn" onclick="alert('Cart Feature: Items added! (Checkout logic can be added here)')">
+        🛒 <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <div id="toast">Item Added!</div>
+
+    <script>
+        // --- DATA STORE ---
+        let products = [
+            { id: 1, name: "Ooty Carrots", category: "Vegetables", price: 60, farmer: "Ravi, Ooty", icon: "🥕" },
+            { id: 2, name: "Shimla Apples", category: "Fruits", price: 120, farmer: "Simran, HP", icon: "🍎" },
+            { id: 3, name: "Basmati Rice", category: "Grains", price: 90, farmer: "Punjab Farms", icon: "🍚" }
+        ];
+        let cart = 0;
+
+        // --- INIT ---
+        window.onload = () => {
+            renderMarket();
+            renderFarmerList();
+        };
+
+        // --- NAVIGATION ---
+        function switchView(view) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.getElementById(view + '-view').classList.add('active');
+            document.querySelectorAll('.nav-btns button').forEach(el => el.classList.remove('active'));
+            document.getElementById('btn-' + view).classList.add('active');
+        }
+
+        // --- FARMER LOGIC ---
+        function addProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('pName').value;
+            const cat = document.getElementById('pCat').value;
+            const price = document.getElementById('pPrice').value;
+            const farmer = document.getElementById('pFarmer').value;
+            
+            // Simple Icon Logic
+            let icon = "📦";
+            if(cat === "Vegetables") icon = "🥦";
+            if(cat === "Fruits") icon = "🍓";
+            if(cat === "Grains") icon = "🌾";
+
+            const newProd = { id: Date.now(), name, category: cat, price, farmer, icon };
+            products.push(newProd);
+            
+            renderMarket();
+            renderFarmerList();
+            e.target.reset();
+            showToast("Product Listed Successfully!");
+            switchView('market');
+        }
+
+        function renderFarmerList() {
+            const list = document.getElementById('farmerList');
+            list.innerHTML = products.map(p => `
+                <div class="card">
+                    <div class="card-body">
+                        <h3>${p.icon} ${p.name}</h3>
+                        <p>₹${p.price}/kg</p>
+                        <button onclick="deleteProduct(${p.id})" style="color:red; background:none; border:none; cursor:pointer; margin-top:0.5rem;">🗑 Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Remove this item?")) {
+                products = products.filter(p => p.id !== id);
+                renderMarket();
+                renderFarmerList();
+            }
+        }
+
+        // --- MARKET LOGIC ---
+        function renderMarket() {
+            const filter = document.getElementById('filterCategory').value;
+            const grid = document.getElementById('marketGrid');
+            
+            const filtered = filter === "All" ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="card">
+                    <div class="card-img">${p.icon}</div>
+                    <div class="card-body">
+                        <span class="tag">${p.category}</span>
+                        <h3 style="margin-top:0.5rem;">${p.name}</h3>
+                        <p style="font-size:0.9rem; color:#64748b;">By ${p.farmer}</p>
+                        <div class="card-price">₹${p.price} / kg</div>
+                        <button class="btn" style="width:100%; background:var(--primary); color:white;" onclick="addToCart('${p.name}')">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(name) {
+            cart++;
+            document.getElementById('cartCount').innerText = cart;
+            showToast(`Added ${name} to Cart!`);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 2000);
+        }
+
+    </script>
+</body>
+</html>
